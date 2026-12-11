@@ -221,3 +221,42 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Données collectées, base SQLite (mode WAL) & archives HTML
+data/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# Environnements virtuels & cache Python / tests
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+.coverage
+
+# Variables d'environnement & configuration locale
+.env
+.env.*
+!.env.example
+
+# Fichiers système macOS
+.DS_Store
+._*
+.Spotlight-V100
+.Trashes
+
+# Éditeurs & IDE (VS Code, PyCharm)
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs & surcharge Docker locale
+*.log
+docker-compose.override.yml

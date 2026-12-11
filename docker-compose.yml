@@ -1,0 +1,29 @@
+services:
+  rail-scraper:
+    build: .
+    container_name: paris-rail-scraper
+    restart: unless-stopped
+    init: true
+    shm_size: "2gb"
+    environment:
+      - TZ=Europe/Paris
+      - DB_PATH=/app/data/rail_weather.db
+      - RAW_HTML_DIR=/app/data/raw_html
+      - SCRAPE_INTERVAL=10
+    volumes:
+      - ./data:/app/data
+
+  rail-dashboard:
+    build: .
+    container_name: paris-rail-dashboard
+    restart: unless-stopped
+    command: python dashboard.py
+    ports:
+      - "8050:8050"
+    environment:
+      - TZ=Europe/Paris
+      - DB_PATH=/app/data/rail_weather.db
+    volumes:
+      - ./data:/app/data
+    depends_on:
+      - rail-scraper
